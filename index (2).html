@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Упоротый сайт с багами</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text font-family="Arial" font-size="20" fill="red">🤪</text></svg>') 12 12, auto;
+        }
+        h1 {
+            color: #ff00ff;
+            text-shadow: 2px 2px 0 #00ff00, -2px -2px 0 #0000ff;
+            transform: rotate(-2deg) scale(1.1);
+            animation: shake 0.5s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            border-radius: 50px 10px 50px 10px;
+            border: 5px dashed #ff69b4;
+            box-shadow: 10px 10px 0 #0000ff, -10px -10px 0 #ff0000;
+        }
+        button {
+            background: #ffaa00;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 5px 0 #aa5500;
+        }
+        button:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+        .bug-button {
+            background: #ff4444;
+            position: relative;
+            animation: bugMove 2s infinite alternate;
+        }
+        @keyframes bugMove {
+            0% { left: 0; }
+            100% { left: 50px; }
+        }
+        .floating-img {
+            width: 200px;
+            height: auto;
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .broken-link {
+            color: #00ff00;
+            text-decoration: underline;
+            font-size: 30px;
+        }
+        .broken-link:hover {
+            color: red;
+            text-decoration: none;
+            cursor: help;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+        }
+        input:focus {
+            border-color: #ff0000;
+            transform: scale(1.2);
+        }
+        footer {
+            margin-top: 40px;
+            font-size: 10px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать на упоротый сайт!</h1>
+        <p>Здесь всё работает через одно место. Наслаждайтесь багами! 🐞</p>
+
+        <!-- Баг 1: Кнопка, которая убегает от курсора -->
+        <button class="bug-button" id="runawayBtn" onmouseover="moveButton()">Нажми меня, если сможешь!</button>
+        <p id="clickMessage"></p>
+
+        <!-- Баг 2: Счётчик кликов с ошибкой -->
+        <button onclick="bugCounter()">Нажми, чтобы увеличить счётчик</button>
+        <p>Счётчик: <span id="counter">0</span> (иногда увеличивается на 2, иногда сбрасывается)</p>
+
+        <!-- Баг 3: Форма, которая меняет текст наоборот -->
+        <h3>Введите своё имя:</h3>
+        <input type="text" id="nameInput" placeholder="Имя" oninput="reverseName()">
+        <p>Привет, <span id="greeting">Незнакомец</span>! (Но мы перевернём его)</p>
+
+        <!-- Баг 4: Неправильный расчёт скидки -->
+        <h3>Калькулятор скидки 15% (только если акция есть)</h3>
+        <p>Цена: 1000 руб. Акция: <span id="onsaleStatus">включена</span></p>
+        <button onclick="calculatePrice()">Рассчитать цену</button>
+        <p>Итоговая цена: <span id="priceResult">—</span></p>
+
+        <!-- Баг 5: Картинка, которая вертится и меняется при клике -->
+        <img src="https://via.placeholder.com/200x200/ff99cc/ffffff?text=Кот" class="floating-img" id="funnyImg" onclick="changeImage()" alt="баг">
+        <p>Кликни по картинке — она превратится в собаку (или нет).</p>
+
+        <!-- Баг 6: Ссылка, которая ведёт в никуда -->
+        <a href="#" class="broken-link" onclick="return false;">Нажми сюда — и ничего не произойдёт</a>
+        <p>или попробуй <a href="javascript:void(0)" onclick="alert('Обман!')">эту ссылку</a></p>
+
+        <!-- Баг 7: Бесконечный счётчик (но с остановкой через 100) -->
+        <button onclick="infiniteLoopSimulator()">Запустить бесконечный цикл (почти)</button>
+
+        <!-- Баг 8: Консоль, которая ругается -->
+        <button onclick="consoleError()">Вызвать ошибку в консоли</button>
+
+        <!-- Баг 9: Цитата дня, но случайная и неподходящая -->
+        <h3>Цитата дня:</h3>
+        <p id="quote">"Кто рано встаёт — тому весь день спать хочется."</p>
+        <button onclick="changeQuote()">Обновить цитату</button>
+
+        <!-- Баг 10: Мигающий текст -->
+        <p style="animation: blink 1s infinite;">Этот текст мигает! 🚨</p>
+        <style>@keyframes blink { 50% { opacity: 0; } }</style>
+
+        <footer>© 2025 Упоротые сайты. Все права защищены (но это не точно).</footer>
+    </div>
+
+    <script>
+        // Глобальные переменные для багов
+        let counter = 0;
+        let onsale = true;  // для бага со скидкой
+
+        // Баг 1: убегающая кнопка
+        function moveButton() {
+            const btn = document.getElementById('runawayBtn');
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.animation = 'none'; // отключаем анимацию на время
+        }
+        document.getElementById('runawayBtn').addEventListener('click', function() {
+            document.getElementById('clickMessage').innerText = 'Ой! Ты меня всё-таки нажал! Но я убежал.';
+        });
+
+        // Баг 2: счётчик с ошибкой
+        function bugCounter() {
+            counter++;
+            if (counter % 5 === 0) {
+                counter += 2;  // иногда прибавляет лишнее
+            }
+            if (counter % 10 === 0) {
+                counter = 0;    // иногда сбрасывает
+            }
+            document.getElementById('counter').innerText = counter;
+        }
+
+        // Баг 3: переворот имени
+        function reverseName() {
+            const name = document.getElementById('nameInput').value;
+            const reversed = name.split('').reverse().join('');
+            document.getElementById('greeting').innerText = reversed || 'Незнакомец';
+        }
+
+        // Баг 4: неправильный расчёт скидки
+        function calculatePrice() {
+            let price = 1000;
+            // намеренная ошибка: если onsale true, то скидка 15%, но discount не объявлен в else
+            if (onsale) {
+                var discount = price * 0.15; // var, чтобы было видно за пределами блока? но нет
+                result = price - discount;
+            } else {
+                // здесь discount не определён! баг!
+                result = price - discount; // Ошибка! discount is not defined
+            }
+            document.getElementById('priceResult').innerText = result;
+            // переключим статус акции для забавы
+            onsale = !onsale;
+            document.getElementById('onsaleStatus').innerText = onsale ? 'включена' : 'выключена';
+        }
+
+        // Баг 5: картинка меняется, но с глюком
+        function changeImage() {
+            const img = document.getElementById('funnyImg');
+            if (img.src.includes('Кот')) {
+                img.src = 'https://via.placeholder.com/200x200/aaddff/ffffff?text=Собака';
+            } else {
+                img.src = 'https://via.placeholder.com/200x200/ff99cc/ffffff?text=Кот';
+            }
+            // дополнительный баг: картинка иногда не меняется из-за кэша? но ок
+        }
+
+        // Баг 7: имитация бесконечного цикла
+        function infiniteLoopSimulator() {
+            let i = 0;
+            while (i < 100) { // не совсем бесконечный, но пусть повисит
+                i++;
+                console.log('Цикл работает... ' + i);
+                if (i === 50) {
+                    alert('Вы достигли 50 итераций! Хотите выйти?'); // заглушка
+                }
+            }
+            alert('Цикл завершён (но это не точно)');
+        }
+
+        // Баг 8: ошибка в консоли
+        function consoleError() {
+            console.log('Это обычное сообщение');
+            console.warn('Предупреждение! Баг близко');
+            console.error('Ошибка! Что-то пошло не так');
+            // намеренный вызов несуществующей функции
+            try {
+                nonExistentFunction();
+            } catch (e) {
+                console.error('Перехвачено:', e);
+            }
+        }
+
+        // Баг 9: цитата дня
+        const quotes = [
+            '"Кто не работает, тот ест."',
+            '"Семь раз отмерь — один раз отрежь, но потом всё равно криво."',
+            '"Утро вечера мудренее, но вечером спать хочется."',
+            '"Тише едешь — дальше будешь, но приедешь не туда."',
+            '"Лучшее — враг хорошего, но хорошего не видно."'
+        ];
+        function changeQuote() {
+            const randomIndex = Math.floor(Math.random() * (quotes.length + 2)); // иногда выходит за пределы
+            document.getElementById('quote').innerText = quotes[randomIndex] || 'Цитата не найдена (баг)';
+        }
+
+        // Баг 10: дополнительно — непредсказуемый цвет фона по клику
+        document.body.addEventListener('click', function() {
+            if (Math.random() > 0.9) { // редко
+                document.body.style.backgroundColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            }
+        });
+
+        // Добавим ещё один баг: таймер, который выводит странное время
+        setInterval(function() {
+            const d = new Date();
+            console.log('Время: ' + d.getHours() + ':' + (d.getMinutes() + 1) + ':' + (d.getSeconds() * 2)); // минуты+1, секунды*2
+        }, 5000);
+    </script>
+</body>
+</html>
